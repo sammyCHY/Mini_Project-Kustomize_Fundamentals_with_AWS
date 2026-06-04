@@ -24,8 +24,8 @@ Lesson 2.1 Kustomize Structure and Concepts.
 3.   Activity:
     - Create a basic directory structure:
 
-    ```
-    myapp/
+```
+Mini_Project-Kustomize-Fundamentals_With_AWS/
 ├── base/
 │   └── deployment.yaml
 │   └── kustomization.yaml
@@ -34,7 +34,7 @@ Lesson 2.1 Kustomize Structure and Concepts.
     │   └── kustomization.yaml
     └── prod/
         └── kustomization.yaml
-    ```
+```
 
 - Populate `deployment.yaml` with a simple deployment manifest.
 
@@ -48,8 +48,9 @@ Lesson 2.1 Kustomize Structure and Concepts.
       - In `base/deployment.yaml` define a basic deployment (e.g., a simple NGINX server).
       - Same deployment:
     
-    ```
-       apiVersion: apps/v1    # API version for the deployment object
+   
+   ```
+   apiVersion: apps/v1    # API version for the deployment object
    kind: Deployment       # Specifies that this is a Deployment
    metadata:
    name: nginx-deployment  # Name of the deployment
@@ -73,10 +74,12 @@ Lesson 2.1 Kustomize Structure and Concepts.
 2. Include the Deployment in Kustomization.yaml:
     - In `base/kustomization.yaml` reference the deployment:
 
-    ```
+
+```
     resources:
   - deployment.yaml # List of resource files to include in this configuration
-    ```
+```
+
 
 3. Managing Kubernetes Objects:
     - Understand how to create and manage other common Kubernetes objects like services and pods using similar steps.
@@ -111,6 +114,7 @@ mini_project-kustomize_fundamentals_with_AWS/
 
     Dev Overlay (`overlays/dev/kustomization.yaml`):
 
+
 ```
     bases:
   - ../../base # Path to the base configuration directory
@@ -118,7 +122,10 @@ patchesStrategicMerge:
   - replica_count.yaml # List of patches to apply to the base resources
 ```
 
-  - In `overlays/dev/replica_count.yaml`, define the patch:
+  
+- In `overlays/dev/replica_count.yaml`, define the patch:
+
+
 ```
 apiVersion: apps/v1 # API version for the deployment object
 kind: Deployment # Specifies that this is a Deployment
@@ -218,7 +225,7 @@ eksctl create cluster --name my-kustomize-cluster --version 1.35 --region us-eas
 
 
 ```
-    base/
+base/
 ├── deployment.yaml
 ├── service.yaml
 └── kustomization.yaml
@@ -230,6 +237,7 @@ overlays/
     └── kustomization.yaml
 ```
 
+
 Create the structure above from the working directory using the command below:
 
 ```
@@ -237,6 +245,8 @@ mkdir -p base
 mkdir -p overlays
 mkdir -p overlays/dev
 mkdir -p overlays/prod
+```
+
 
 2. Apply Configuration to EKS:
 
